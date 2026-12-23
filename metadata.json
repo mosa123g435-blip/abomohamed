@@ -1,0 +1,6 @@
+{
+  "name": "دُكّاني — برنامج إدارة المحل",
+  "description": "نظام عربي متكامل لإدارة المحلات التجارية يشمل نقطة البيع السريعة، إدارة المخزون والمنتجات، الفواتير والآجل، حسابات العملاء، والمصروفات اليومية مع حفظ سحابي آمن.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,450 @@
+{
+  "entities": {
+    "Store": {
+      "title": "Store",
+      "description": "Shop profile, settings, and invoice counter owned by a single verified user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "shopName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "currency": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 12
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "taxRate": {
+          "type": "number"
+        },
+        "lowStockThreshold": {
+          "type": "number"
+        },
+        "receiptFooter": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "nextInvoiceNumber": {
+          "type": "number"
+        },
+        "demoSeeded": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "shopName",
+        "currency",
+        "taxRate",
+        "lowStockThreshold",
+        "nextInvoiceNumber",
+        "demoSeeded",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Inventory item available for sale in the shop.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "sku": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "costPrice": {
+          "type": "number"
+        },
+        "price": {
+          "type": "number"
+        },
+        "stock": {
+          "type": "number"
+        },
+        "minStock": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "sku",
+        "category",
+        "costPrice",
+        "price",
+        "stock",
+        "minStock",
+        "unit",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Customer record containing owner-isolated contact details and credit balance.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "totalSpent": {
+          "type": "number"
+        },
+        "invoiceCount": {
+          "type": "number"
+        },
+        "balanceDue": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "totalSpent",
+        "invoiceCount",
+        "balanceDue",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Invoice": {
+      "title": "Invoice",
+      "description": "Sales invoice generated at point of sale with bounded line items.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "invoiceNumber": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "items": {
+          "type": "array",
+          "description": "Bounded list of up to 30 invoice line items."
+        },
+        "itemCount": {
+          "type": "number"
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "discount": {
+          "type": "number"
+        },
+        "taxAmount": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        },
+        "totalCost": {
+          "type": "number"
+        },
+        "paidAmount": {
+          "type": "number"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["cash", "card", "transfer", "credit"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["paid", "partial", "unpaid", "cancelled"]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "invoiceNumber",
+        "customerId",
+        "customerName",
+        "items",
+        "itemCount",
+        "subtotal",
+        "discount",
+        "taxAmount",
+        "total",
+        "totalCost",
+        "paidAmount",
+        "paymentMethod",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Operating expense recorded by the shop owner.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "category": {
+          "type": "string",
+          "enum": ["rent", "salaries", "utilities", "inventory", "maintenance", "other"]
+        },
+        "amount": {
+          "type": "number"
+        },
+        "expenseDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "category",
+        "amount",
+        "expenseDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RepairTicket": {
+      "title": "RepairTicket",
+      "description": "Mobile maintenance/repair ticket with optional spare parts usage.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ticketNumber": { "type": "string", "minLength": 1, "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "customerPhone": { "type": "string", "maxLength": 30 },
+        "deviceModel": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "imei": { "type": "string", "maxLength": 40 },
+        "issue": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "notes": { "type": "string", "maxLength": 300 },
+        "status": {
+          "type": "string",
+          "enum": ["received", "diagnosing", "waiting_parts", "ready", "delivered", "cancelled"]
+        },
+        "technicianCost": { "type": "number" },
+        "parts": { "type": "array", "description": "Up to 30 spare parts used in repair." },
+        "totalCost": { "type": "number" },
+        "totalPrice": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "ticketNumber",
+        "customerName",
+        "deviceModel",
+        "issue",
+        "status",
+        "technicianCost",
+        "parts",
+        "totalCost",
+        "totalPrice",
+        "paidAmount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SupplierInvoice": {
+      "title": "SupplierInvoice",
+      "description": "Parsed supplier PDF/image purchase invoice record.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "invoiceNumber": { "type": "string", "minLength": 1, "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "supplierName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "supplierPhone": { "type": "string", "maxLength": 30 },
+        "invoiceDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "currency": { "type": "string", "minLength": 1, "maxLength": 12 },
+        "subtotal": { "type": "number" },
+        "discount": { "type": "number" },
+        "taxAmount": { "type": "number" },
+        "total": { "type": "number" },
+        "items": { "type": "array", "description": "Up to 50 line items from the supplier invoice." },
+        "fileName": { "type": "string", "maxLength": 160 },
+        "addedToStock": { "type": "boolean" },
+        "recordedExpense": { "type": "boolean" },
+        "notes": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "invoiceNumber",
+        "supplierName",
+        "invoiceDate",
+        "currency",
+        "subtotal",
+        "discount",
+        "taxAmount",
+        "total",
+        "items",
+        "addedToStock",
+        "recordedExpense",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/stores/{ownerId}": {
+      "schema": { "$ref": "#/entities/Store" },
+      "description": "Store profile and sequential invoice configuration owned by the authenticated user."
+    },
+    "/stores/{ownerId}/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Shop inventory products scoped under the owner's store."
+    },
+    "/stores/{ownerId}/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Customer profiles containing PII strictly isolated to the store owner."
+    },
+    "/stores/{ownerId}/invoices/{invoiceId}": {
+      "schema": { "$ref": "#/entities/Invoice" },
+      "description": "Sales invoices with bounded items list and terminal cancelled state."
+    },
+    "/stores/{ownerId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "Daily shop operating expenses scoped under the owner's store."
+    },
+    "/stores/{ownerId}/repairs/{repairId}": {
+      "schema": { "$ref": "#/entities/RepairTicket" },
+      "description": "Maintenance and repair tickets with linked spare parts usage."
+    },
+    "/stores/{ownerId}/supplierInvoices/{supplierInvoiceId}": {
+      "schema": { "$ref": "#/entities/SupplierInvoice" },
+      "description": "Supplier purchase invoices imported from PDF or photos."
+    }
+  }
+}
